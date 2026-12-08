@@ -58,10 +58,6 @@ use App\Classes\SuperUser;
 	unset($user1, $user2, $user3, $user);
 	?>
 
-	<h2>Диаграмма классов</h2>
-	<p>
-		<img src="https://plantuml.apps.uni-hamburg.de/png/AqXCpavCJrLGSYmeY8bnpaaiBaujLbAevk9I089a45yXj3Yr22YY00NQUOcvgLOAnIL5cNdf2D6S_FJCF0nXtGAW2UNvHIbm6OIE-FZa_3oWQ6boYGQocJeAA6RfAA2ReOamepWZlzmpBorVGzDAeIm_CmNPz9HKgE78ShN8FWikBKWjGlTUKNvEAZLTgwE0R28XjqFTXt2PhcwD7JWAk6gv0000" alt="Диаграмма классов User и SuperUser">
-	</p>
-	<p><a href="diagram.puml">Исходный файл диаграммы (diagram.puml)</a></p>
+	<p><a href="diagram.php">Диаграмма классов</a></p>
 </body>
 </html>

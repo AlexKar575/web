@@ -70,7 +70,7 @@ declare(strict_types=1);
 	<h2>Лабораторная работа №7</h2>
 	<ul>
 		<li><a href="lab7/users.php">users.php</a></li>
-		<li><a href="lab7/diagram.puml">diagram.puml</a></li>
+		<li><a href="lab7/diagram.php">diagram.php</a></li>
 	</ul>
 
 	<h2>Лабораторная работа №8</h2>
