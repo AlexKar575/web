@@ -40,6 +40,9 @@ function getTable(int $cols = 10, int $rows = 10, string $color = '#ffff00'): in
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Таблица умножения (функция getTable)</title>
 	<style>
+		body {
+			background-color: #fff0f5;
+		}
 		table {
 			border: 2px solid black;
 			border-collapse: collapse;

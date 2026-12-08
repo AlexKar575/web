@@ -39,6 +39,11 @@ $swap = function (mixed &$a, mixed &$b): void {
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Работа с функциями ($swap и map)</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 	<h1>Работа с функциями</h1>

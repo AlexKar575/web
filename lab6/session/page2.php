@@ -12,6 +12,11 @@ include('savepage.inc.php');
 <head>
 	<meta charset="utf-8">
 	<title>Страница 2</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 

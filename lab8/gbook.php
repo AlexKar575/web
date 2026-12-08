@@ -1,17 +1,16 @@
 <?php
 declare(strict_types=1);
 
-/*
-ЗАДАНИЕ 1
+/* ЗАДАНИЕ 1
 - Создайте файл config.php и определите в нём константы DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_CHARSET
-- С помощью require_once подключите config.php 
+- С помощью require_once подключите config.php
 - Подключитесь к серверу MySQL, выберите базу данных
 - Установите кодировку по умолчанию для текущего соединения
 - Проверьте, была ли корректным образом отправлена форма
-- Если она была отправлена: отфильтруйте полученные данные 
+- Если она была отправлена: отфильтруйте полученные данные
   с помощью функций trim(), htmlspecialchars() и mysqli_real_escape_string(),
-  сформируйте SQL-оператор на вставку данных в таблицу msgs и выполните его с помощью функции mysqli_query(). 
-  После этого с помощью функции header() выполните перезапрос страницы, 
+  сформируйте SQL-оператор на вставку данных в таблицу msgs и выполните его с помощью функции mysqli_query().
+  После этого с помощью функции header() выполните перезапрос страницы,
   чтобы избавиться от информации, переданной через форму
 */
 
@@ -30,7 +29,7 @@ if (!$link) {
 } else {
 	mysqli_set_charset($link, DB_CHARSET);
 
-	// Обработка отправки формы (добавление записи)
+	// Добавление записи (POST)
 	if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		$name = trim((string)($_POST['name'] ?? ''));
 		$email = trim((string)($_POST['email'] ?? ''));
@@ -72,47 +71,11 @@ if (!$link) {
 <html lang="ru">
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Гостевая книга</title>
 	<style>
 		body {
-			font-family: Arial, sans-serif;
-			max-width: 800px;
-			margin: 20px auto;
-			padding: 0 15px;
-		}
-		.msg-card {
-			background: #f9f9f9;
-			border-left: 4px solid #007bff;
-			padding: 12px 16px;
-			margin-bottom: 15px;
-			border-radius: 4px;
-		}
-		.msg-header {
-			font-size: 14px;
-			color: #555;
-			margin-bottom: 8px;
-		}
-		.msg-text {
-			font-size: 16px;
-			line-height: 1.4;
-		}
-		.msg-delete {
-			display: inline-block;
-			margin-top: 8px;
-			color: #dc3545;
-			text-decoration: none;
-			font-size: 13px;
-		}
-		.msg-delete:hover {
-			text-decoration: underline;
-		}
-		.error {
-			background: #f8d7da;
-			color: #721c24;
-			padding: 10px;
-			border-radius: 4px;
+			background-color: #fff0f5;
 		}
 	</style>
 </head>
@@ -121,22 +84,21 @@ if (!$link) {
 <h1>Гостевая книга</h1>
 
 <?php if ($dbError !== null): ?>
-	<p class="error"><?=htmlspecialchars($dbError, ENT_QUOTES, 'UTF-8')?></p>
-	<p><em>Убедитесь, что в файле <code>config.php</code> указаны корректные параметры доступа к MySQL на хостинге/сервере, и выполнена инициализация таблицы из <code>schema.sql</code>.</em></p>
+	<p style="color: red;"><?=htmlspecialchars($dbError, ENT_QUOTES, 'UTF-8')?></p>
 <?php endif; ?>
 
-<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8'); ?>" method="post">
+<form action="<?=htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8')?>" method="post">
 	<p>
-		<label>Ваше имя:</label><br>
-		<input type="text" name="name" size="40" required>
+		<label for="name">Ваше имя:</label><br>
+		<input type="text" name="name" id="name" size="40" required>
 	</p>
 	<p>
-		<label>Ваш E-mail:</label><br>
-		<input type="email" name="email" size="40" required>
+		<label for="email">Ваш E-mail:</label><br>
+		<input type="email" name="email" id="email" size="40" required>
 	</p>
 	<p>
-		<label>Сообщение:</label><br>
-		<textarea name="msg" cols="50" rows="5" required></textarea>
+		<label for="msg">Сообщение:</label><br>
+		<textarea name="msg" id="msg" cols="50" rows="5" required></textarea>
 	</p>
 	<p>
 		<input type="submit" value="Добавить!">
@@ -156,36 +118,35 @@ if (!$link) {
 - В цикле функцией mysqli_fetch_assoc() получите очередной ряд результата выборки в виде ассоциативного массива.
   Таким образом, используя этот цикл, выведите на экран все сообщения, а также информацию
   об авторе каждого сообщения. После каждого сообщения сформируйте ссылку для удаления этой
-  записи. Информацию об идентификаторе удаляемого сообщения передавайте методом GET. 
+  записи. Информацию об идентификаторе удаляемого сообщения передавайте методом GET.
   Для каждой ссылки добавьте в обработчик onclick запрос на подверждение удаления записи.
 */
 if ($link) {
 	$sql = 'SELECT id, name, email, msg FROM msgs ORDER BY id DESC';
 	$res = mysqli_query($link, $sql);
+	mysqli_close($link);
 
 	if ($res !== false) {
 		$totalMsgs = mysqli_num_rows($res);
-		echo "<h3>Всего сообщений: $totalMsgs</h3>\n";
+		echo "<p>Всего сообщений: $totalMsgs</p>\n";
 
 		while ($row = mysqli_fetch_assoc($res)) {
 			$id = (int)$row['id'];
-			$authorName = htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8');
-			$authorEmail = htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8');
-			$messageText = nl2br(htmlspecialchars($row['msg'], ENT_QUOTES, 'UTF-8'));
+			$authorName = (string)$row['name'];
+			$authorEmail = (string)$row['email'];
+			$messageText = nl2br((string)$row['msg']);
+			$selfUrl = htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8');
 
-			echo "<div class='msg-card'>\n";
-			echo "\t<div class='msg-header'><strong>$authorName</strong> (<a href='mailto:$authorEmail'>$authorEmail</a>)</div>\n";
-			echo "\t<div class='msg-text'>$messageText</div>\n";
-			echo "\t<a class='msg-delete' href='" . htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') . "?del=$id' onclick=\"return confirm('Вы уверены, что хотите удалить запись?');\">Удалить сообщение</a>\n";
-			echo "</div>\n";
+			echo "<p>\n";
+			echo "\t<a href=\"mailto:$authorEmail\">$authorName</a><br>\n";
+			echo "\t$messageText<br>\n";
+			echo "\t<a href=\"$selfUrl?del=$id\" onclick=\"return confirm('Вы уверены, что хотите удалить запись?');\">Удалить</a>\n";
+			echo "</p>\n<hr>\n";
 		}
 		mysqli_free_result($res);
 	}
-
-	mysqli_close($link);
 }
 ?>
 
 </body>
 </html>
-

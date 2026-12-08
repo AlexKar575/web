@@ -22,6 +22,11 @@ unset($name, $age);
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Переменные и вывод</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 	<h1>Переменные и вывод</h1>

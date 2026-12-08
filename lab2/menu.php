@@ -28,6 +28,9 @@ $leftMenu = [
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Меню</title>
 	<style>
+		body {
+			background-color: #fff0f5;
+		}
 		.menu {
 			list-style-type: none;
 			margin: 0;

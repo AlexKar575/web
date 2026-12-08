@@ -28,7 +28,7 @@ if ($files !== false) {
 		body {
 			font-family: Arial, sans-serif;
 			margin: 20px;
-			background: #f7f9fa;
+			background-color: #fff0f5;
 		}
 		h1 {
 			color: #333;

@@ -29,6 +29,11 @@ $hour = $dateInfo['hours'];
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Использование функций даты и времени</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 	<h1>Использование функций даты и времени</h1>

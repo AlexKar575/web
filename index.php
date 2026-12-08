@@ -7,6 +7,11 @@ declare(strict_types=1);
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Лабораторные работы</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 	<h1>Лабораторные работы</h1>

@@ -10,6 +10,11 @@ $totalFuncs = 0;
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Функции PHP</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 	<h1>Загруженные модули и их функции</h1>

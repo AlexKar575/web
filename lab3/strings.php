@@ -46,6 +46,11 @@ function checkPasswordStrength(string $password): bool
 <head>
 	<meta charset="utf-8">
 	<title>Использование функций обработки строк</title>
+	<style>
+		body {
+			background-color: #fff0f5;
+		}
+	</style>
 </head>
 <body>
 	<h1>Использование функций обработки строк</h1>
