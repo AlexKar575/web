@@ -18,7 +18,7 @@ declare(strict_types=1);
 - Проверьте, отправлялся ли файл на сервер
 - В случае, если файл был отправлен, выведите: имя файла, размер, имя временного файла, тип, код ошибки
 - Для проверки типа файла используйте функцию mime_content_type() из модуля Fileinfo
-- Если загружен файл типа "image/jpeg", то с помощью функции move_uploaded_file() переместите его в каталог upload. В качестве имени файла используйте его MD5-хеш.
+- Если загружен файл типа "image/jpeg", то с помощью функции move_uploaded_file() переместите его в каталог upload. В качестве имени файла используйте его SHA-256 хеш.
 */
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fupload'])) {
 	$file = $_FILES['fupload'];
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['fupload'])) {
 		echo "</ul>\n";
 
 		if ($mimeType === 'image/jpeg') {
-			$hash = md5_file($tmpName);
+			$hash = hash_file('sha256', $tmpName);
 			$destDir = __DIR__ . '/upload';
 			if (!is_dir($destDir)) {
 				mkdir($destDir, 0755, true);

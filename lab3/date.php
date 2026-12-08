@@ -10,11 +10,11 @@ declare(strict_types=1);
 */
 $now = time();
 
-// День рождения (например, 15 мая)
+// День рождения (15 сентября)
 $currentYear = (int) date('Y', $now);
-$birthdayThisYear = mktime(0, 0, 0, 5, 15, $currentYear);
+$birthdayThisYear = mktime(0, 0, 0, 9, 15, $currentYear);
 if ($now > $birthdayThisYear) {
-	$birthday = mktime(0, 0, 0, 5, 15, $currentYear + 1);
+	$birthday = mktime(0, 0, 0, 9, 15, $currentYear + 1);
 } else {
 	$birthday = $birthdayThisYear;
 }

@@ -5,7 +5,7 @@ declare(strict_types=1);
 ЗАДАНИЕ 3
 - Выполните задание 2 используя управляющую конструкцию match. Результат сохраните в файле match.php.
 */
-$day = 3;
+$day = (int) date('N');
 ?>
 <!DOCTYPE html>
 <html lang="ru">
