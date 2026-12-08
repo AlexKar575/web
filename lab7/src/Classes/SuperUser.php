@@ -9,7 +9,9 @@ namespace App\Classes;
 class SuperUser extends User
 {
 	/**
-	 * Свойство, определяющее роль суперпользователя
+	 * Роль суперпользователя
+	 *
+	 * @var string
 	 */
 	public string $role;
 

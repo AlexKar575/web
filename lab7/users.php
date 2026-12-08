@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-// Регистрация автозагрузчика классов
 spl_autoload_register(function (string $class): void {
 	$prefix = 'App\\Classes\\';
 	$baseDir = __DIR__ . '/src/Classes/';
@@ -26,14 +25,13 @@ use App\Classes\SuperUser;
 <html lang="ru">
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Объектно-ориентированное программирование</title>
 </head>
 <body>
 	<h1>Пользователи системы</h1>
 
-	<h2>Обычные пользователи (User):</h2>
+	<h2>Пользователи (User)</h2>
 	<?php
 	$user1 = new User('Александр', 'alex', 'secret123');
 	$user2 = new User('Иван', 'ivan_p', 'ivanPass1');
@@ -44,13 +42,15 @@ use App\Classes\SuperUser;
 	$user3->showInfo();
 	?>
 
-	<h2>Суперпользователь (SuperUser):</h2>
+	<h2>Суперпользователь (SuperUser)</h2>
 	<?php
-	$superUser = new SuperUser('Администратор', 'admin', 'Root@12345', 'Главный администратор');
-	$superUser->showInfo();
+	$user = new SuperUser('Администратор', 'admin', 'Root@12345', 'Главный администратор');
+	$user->showInfo();
 	?>
 
-	<h2>Удаление объектов (деструкторы):</h2>
+	<h2>Удаление объектов (деструкторы)</h2>
+	<?php
+	unset($user1, $user2, $user3, $user);
+	?>
 </body>
 </html>
-
