@@ -1,0 +1,11 @@
+# Database credentials
+/lab8/config.php
+
+# PHP logs and temporary files
+*.log
+php_errors.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
